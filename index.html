@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+   <div class="container">
+    <div class="toolbar">
+     <div class="head">
+      <input type="text" placeholder="FileName" value="File Name" id="filename" />
+
+      <select onchange="handleFileExport(this.value);">
+       <option value="" selected hidden>File</option>
+       <option value="new">New File</option>
+       <option value="txt">Save as text</option>
+       <option value="pdf">Save as pdf</option>
+      </select>
+
+      <select onchange="formatDoc('formatBlock', this.value);this.selectedIndex=0;">
+       <option value="" selected hidden>Format</option>
+       <option value="h1">heading 1</option>
+       <option value="h2">heading 2</option>
+       <option value="h3">heading 3</option>
+       <option value="h4">heading 4</option>
+       <option value="h5">heading 5</option>
+       <option value="h6">heading 6</option>
+        <option value="p">Paragraph</option>
+      </select>
+
+      <select onchange="formatDoc('fontSize', this.value);this.selectedIndex=0;">
+       <option value="" selected hidden>Font Size</option>
+       <option value="1">Extra small</option>
+       <option value="2">Small</option>
+       <option value="3">Medium</option>
+       <option value="4">Large</option>
+       <option value="5">Extra large</option>
+       <option value="6">Big</option>
+      </select>
+
+      <div class="color" >
+       <label for="color" ><i class="fa-solid fa-palette"></i></label>
+       <input type="color" id="color" 
+       oninput="formatDoc('foreColor', this.value); this.value='#111'"
+       />
+      </div>
+
+      <div class="color">
+       <span>Background</span>
+       <input type="color" id="backgroundcolor" 
+       oninput="formatDoc('hiliteColor', this.value);"
+       />
+      </div>
+     </div>
+     <div class="btn-toolbar">
+      <button class="btn" onclick="formatDoc('undo')"><i class="fa-solid fa-rotate-left"></i></button>
+      <button class="btn" onclick="formatDoc('redo')"><i class="fa-solid fa-rotate-right"></i></button>
+      <button class="btn" onclick="formatDoc('bold')"><i class="fa-solid fa-bold"></i></button>
+      <button class="btn" onclick="formatDoc('underline')"><i class="fa-solid fa-underline"></i></button>
+      <button class="btn" onclick="formatDoc('italic')"><i class="fa-solid fa-italic"></i></button>
+      <button class="btn" onclick="formatDoc('strikeThrough')"><i class="fa-solid fa-strikethrough"></i></button>
+      <button class="btn" onclick="formatDoc('insertUnorderedList')"><i class="fa-solid fa-list-ul"></i></button>
+      <button class="btn" onclick="formatDoc('insertOrderedList')"><i class="fa-solid fa-list-ol"></i></button>
+      <button class="btn" onclick="formatDoc('justifyLeft')"><i class="fa-solid fa-align-left"></i></button>
+      <button class="btn" onclick="formatDoc('justifyCenter')"><i class="fa-solid fa-align-center"></i></button>
+      <button class="btn" onclick="formatDoc('justifyRight')"><i class="fa-solid fa-align-right"></i></button>
+      <button class="btn" onclick="formatDoc('justifyFull')"><i class="fa-solid fa-align-justify"></i></button>
+      <button class="btn" onclick="handleAddLink()"><i class="fa-solid fa-link"></i></button>
+      <button class="btn" onclick="formatDoc('unLink')"><i class="fa-solid fa-link-slash"></i></button>
+      <button class="btn" id="show-code" data-active="true"><i class="fa-solid fa-code"></i></button>
+      <button class="btn" onclick="addFile('newFile')"><i class="fa-solid fa-file"></i></button>
+      <button class="btn" onclick="printContent()"><i class="fa-solid fa-print"></i></button>
+     </div>
+    </div>
+    <div id="content" contenteditable="true" spellcheck="true"></div>
+   </div>
+  <script 
+    src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  </script>
+    <script src="script.js"></script>
+  </body>
+</html>
